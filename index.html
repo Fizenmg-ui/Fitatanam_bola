@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mpandrindra Tetibola Fianakaviana</title>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --bg:#071312;
+    --card:#0d211e;
+    --card2:#102824;
+    --green:#20d69b;
+    --green2:#0fa878;
+    --brown:#8b6845;
+    --text:#f2fff9;
+    --muted:#91aaa3;
+    --danger:#ff5f6d;
+    --warning:#ffc857;
+    --border:rgba(255,255,255,.08);
+    --shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(32,214,155,.12),transparent 30%),
+        radial-gradient(circle at 90% 20%,rgba(139,104,69,.15),transparent 30%),
+        linear-gradient(135deg,#06100f,#0b1c19,#071312);
+    color:var(--text);
+    min-height:100vh;
+}
+
+header{
+    padding:25px 20px;
+    text-align:center;
+    border-bottom:1px solid var(--border);
+    background:rgba(4,15,13,.7);
+    backdrop-filter:blur(20px);
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.logo{
+    width:60px;
+    height:60px;
+    margin:auto;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    background:linear-gradient(135deg,var(--green),#0b8063);
+    box-shadow:0 0 30px rgba(32,214,155,.25);
+}
+
+header h1{
+    margin-top:10px;
+    font-size:25px;
+}
+
+header p{
+    color:var(--muted);
+    margin-top:6px;
+}
+
+.container{
+    max-width:1250px;
+    margin:auto;
+    padding:25px 18px 60px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.stat{
+    background:linear-gradient(145deg,rgba(16,40,36,.95),rgba(9,27,24,.95));
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:20px;
+    box-shadow:var(--shadow);
+}
+
+.stat .icon{
+    font-size:25px;
+}
+
+.stat span{
+    display:block;
+    color:var(--muted);
+    margin-top:10px;
+    font-size:13px;
+}
+
+.stat strong{
+    display:block;
+    margin-top:7px;
+    font-size:23px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:20px;
+}
+
+.card{
+    background:linear-gradient(145deg,rgba(14,35,31,.96),rgba(7,23,20,.96));
+    border:1px solid var(--border);
+    border-radius:25px;
+    padding:25px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+}
+
+.card h2{
+    font-size:19px;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.field label{
+    font-size:13px;
+    color:#b9cbc6;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:#071916;
+    color:white;
+    outline:none;
+    font-size:15px;
+    transition:.2s;
+}
+
+input:focus,select:focus{
+    border-color:var(--green);
+    box-shadow:0 0 0 3px rgba(32,214,155,.08);
+}
+
+.budget-list{
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+}
+
+.budget-item{
+    background:rgba(255,255,255,.025);
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:18px;
+}
+
+.budget-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:9px;
+}
+
+.budget-name{
+    font-weight:bold;
+}
+
+.budget-value{
+    color:var(--green);
+    font-weight:bold;
+}
+
+.progress{
+    height:8px;
+    background:#071512;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--green2),var(--green));
+    border-radius:20px;
+    transition:.5s;
+}
+
+.progress-bar.warning{
+    background:var(--warning);
+}
+
+.progress-bar.danger{
+    background:var(--danger);
+}
+
+.summary{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.summary:last-child{
+    border-bottom:0;
+}
+
+.summary span{
+    color:var(--muted);
+}
+
+.summary strong{
+    font-size:16px;
+}
+
+.green{
+    color:var(--green);
+}
+
+.red{
+    color:var(--danger);
+}
+
+.yellow{
+    color:var(--warning);
+}
+
+button{
+    border:0;
+    cursor:pointer;
+    padding:14px 18px;
+    border-radius:15px;
+    color:#04120f;
+    font-weight:bold;
+    background:linear-gradient(135deg,var(--green),#10a77d);
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(32,214,155,.2);
+}
+
+button.secondary{
+    color:white;
+    background:#18332e;
+}
+
+button.danger{
+    color:white;
+    background:#7e2834;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.alert{
+    display:none;
+    padding:16px;
+    border-radius:17px;
+    margin-top:15px;
+    line-height:1.5;
+}
+
+.alert.warning{
+    display:block;
+    background:rgba(255,200,87,.08);
+    border:1px solid rgba(255,200,87,.3);
+    color:#ffe4a3;
+}
+
+.alert.danger{
+    display:block;
+    background:rgba(255,95,109,.08);
+    border:1px solid rgba(255,95,109,.3);
+    color:#ffabb2;
+}
+
+.alert.success{
+    display:block;
+    background:rgba(32,214,155,.08);
+    border:1px solid rgba(32,214,155,.3);
+    color:#9affdd;
+}
+
+.people{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.people-number{
+    font-size:40px;
+    font-weight:bold;
+    color:var(--green);
+}
+
+.person-label{
+    color:var(--muted);
+}
+
+.custom-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:15px;
+}
+
+.custom-row{
+    display:grid;
+    grid-template-columns:1fr 150px 45px;
+    gap:8px;
+}
+
+.remove-btn{
+    padding:0;
+    background:#55252d;
+    color:white;
+}
+
+.email-box{
+    background:rgba(139,104,69,.08);
+    border:1px solid rgba(139,104,69,.2);
+    padding:17px;
+    border-radius:17px;
+    margin-top:15px;
+}
+
+.email-status{
+    font-size:13px;
+    margin-top:10px;
+    color:var(--muted);
+}
+
+footer{
+    text-align:center;
+    color:var(--muted);
+    padding:25px;
+    font-size:13px;
+}
+
+@media(max-width:900px){
+    .dashboard{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+    header h1{
+        font-size:20px;
+    }
+
+    .container{
+        padding:15px 12px 40px;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+    .stat{
+        padding:15px;
+    }
+
+    .stat strong{
+        font-size:18px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        padding:18px;
+        border-radius:20px;
+    }
+
+    .custom-row{
+        grid-template-columns:1fr 110px 40px;
+    }
+
+    button{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💰</div>
+    <h1>MPANDRINDRA TETIBOLA</h1>
+    <p>Tetibolan'ny fianakaviana isam-bolana</p>
+</header>
+
+<main class="container">
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+        <div class="stat">
+            <div class="icon">💵</div>
+            <span>Karama isam-bolana</span>
+            <strong id="dashSalary">0 Ar</strong>
+        </div>
+
+        <div class="stat">
+            <div class="icon">👨‍👩‍👧‍👦</div>
+            <span>Olona ao an-trano</span>
+            <strong id="dashPeople">0</strong>
+        </div>
+
+        <div class="stat">
+            <div class="icon">📤</div>
+            <span>Fandaniana</span>
+            <strong id="dashExpenses">0 Ar</strong>
+        </div>
+
+        <div class="stat">
+            <div class="icon">💎</div>
+            <span>Vola sisa</span>
+            <strong id="dashRemaining">0 Ar</strong>
+        </div>
+
+    </section>
+
+
+    <div class="grid">
+
+        <!-- LAHATSORATRA ANKAVANANA -->
+        <div>
+
+            <!-- FAMPIDIRANA -->
+            <section class="card">
+
+                <h2>⚙️ Fampahalalana fototra</h2>
+                <p class="subtitle">
+                    Ampidiro eto ny toe-bolan'ny fianakaviana.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Karama isam-bolana (Ar)</label>
+                        <input
+                            type="number"
+                            id="salary"
+                            min="0"
+                            placeholder="Ohatra: 1000000">
+                    </div>
+
+                    <div class="field">
+                        <label>Isan'ny olona ao an-trano</label>
+                        <input
+                            type="number"
+                            id="people"
+                            min="1"
+                            value="1">
+                    </div>
+
+                    <div class="field">
+                        <label>Volana</label>
+                        <select id="month">
+                            <option>Janoary</option>
+                            <option>Febroary</option>
+                            <option>Marsa</option>
+                            <option>Aprily</option>
+                            <option>Mey</option>
+                            <option>Jona</option>
+                            <option>Jolay</option>
+                            <option>Aogositra</option>
+                            <option>Septambra</option>
+                            <option>Oktobra</option>
+                            <option>Novambra</option>
+                            <option>Desambra</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <button onclick="calculate()">📊 Kajio ny tetibola</button>
+                    <button class="secondary" onclick="saveData()">💾 Tehirizo</button>
+                </div>
+
+            </section>
+
+
+            <!-- TETIBOLA -->
+            <section class="card">
+
+                <h2>📋 Fandaniana isam-bolana</h2>
+
+                <p class="subtitle">
+                    Ampidiro ny vola kasainao hampiasaina amin'ny sokajy tsirairay.
+                </p>
+
+                <div class="budget-list">
+
+                    <div class="budget-item">
+                        <div class="budget-top">
+                            <span class="budget-name">🏠 Trano / Hofa</span>
+                            <span class="budget-value" id="vHousing">0 Ar</span>
+                        </div>
+                        <input type="number" id="housing" min="0" value="0">
+                        <div class="progress">
+                            <div class="progress-bar" id="pHousing"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-top">
+                            <span class="budget-name">🍚 Sakafo</span>
+                            <span class="budget-value" id="vFood">0 Ar</span>
+                        </div>
+                        <input type="number" id="food" min="0" value="0">
+                        <div class="progress">
+                            <div class="progress-bar" id="pFood"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-top">
+                            <span class="budget-name">🚗 Fitaterana</span>
+                            <span class="budget-value" id="vTransport">0 Ar</span>
+                        </div>
+                        <input type="number" id="transport" min="0" value="0">
+                        <div class="progress">
+                            <div class="progress-bar" id="pTransport"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-top">
+                            <span class="budget-name">💡 Jiro / Rano / Internet</span>
+                            <span class="budget-value" id="vBills">0 Ar</span>
+                        </div>
+                        <input type="number" id="bills" min="0" value="0">
+                        <div class="progress">
+                            <div class="progress-bar" id="pBills"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-top">
+                            <span class="budget-name">🏥 Fahasalamana</span>
+                            <span class="budget-value" id="vHealth">0 Ar</span>
+                        </div>
+                        <input type="number" id="health" min="0" value="0">
+                        <div class="progress">
+                            <div class="progress-bar" id="pHealth"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-top">
+                            <span class="budget-name">🎓 Fianarana</span>
+                            <span class="budget-value" id="vEducation">0 Ar</span>
+                        </div>
+                        <input type="number" id="education" min="0" value="0">
+                        <div class="progress">
+                            <div class="progress-bar" id="pEducation"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-top">
+                            <span class="budget-name">💰 Tahiry</span>
+                            <span class="budget-value" id="vSaving">0 Ar</span>
+                        </div>
+                        <input type="number" id="saving" min="0" value="0">
+                        <div class="progress">
+                            <div class="progress-bar" id="pSaving"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-top">
+                            <span class="budget-name">📈 Fampiasam-bola / Tetikasa</span>
+                            <span class="budget-value" id="vInvestment">0 Ar</span>
+                        </div>
+                        <input type="number" id="investment" min="0" value="0">
+                        <div class="progress">
+                            <div class="progress-bar" id="pInvestment"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-item">
+                        <div class="budget-top">
+                            <span class="budget-name">🎯 Fialam-boly / Hafa</span>
+                            <span class="budget-value" id="vOther">0 Ar</span>
+                        </div>
+                        <input type="number" id="other" min="0" value="0">
+                        <div class="progress">
+                            <div class="progress-bar" id="pOther"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FANDANIANA ivelan'ny tetibola -->
+            <section class="card">
+
+                <h2>⚠️ Fandaniana ivelan'ny tetibola</h2>
+
+                <p class="subtitle">
+                    Raha misy fandaniana tsy tao anatin'ny tetibola voalohany dia ampio eto.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Anaran'ny fandaniana</label>
+                        <input
+                            type="text"
+                            id="extraName"
+                            placeholder="Ohatra: Fanamboarana fiara">
+                    </div>
+
+                    <div class="field">
+                        <label>Vola (Ar)</label>
+                        <input
+                            type="number"
+                            id="extraAmount"
+                            min="0"
+                            placeholder="Ohatra: 150000">
+                    </div>
+
+                </div>
+
+                <div class="actions">
+                    <button onclick="addExtra()">➕ Ampio fandaniana</button>
+                </div>
+
+                <div id="extraList" class="custom-list"></div>
+
+            </section>
+
+        </div>
+
+
+        <!-- LAHATSORATRA HAVANANA -->
+        <div>
+
+            <section class="card">
+
+                <h2>📊 Famintinana</h2>
+                <p class="subtitle">
+                    Hita eto ny toe-bolan'ny fianakaviana.
+                </p>
+
+                <div class="summary">
+                    <span>Karama</span>
+                    <strong id="summarySalary">0 Ar</strong>
+                </div>
+
+                <div class="summary">
+                    <span>Fandaniana voalahatra</span>
+                    <strong id="summaryBudget">0 Ar</strong>
+                </div>
+
+                <div class="summary">
+                    <span>Fandaniana ivelan'ny tetibola</span>
+                    <strong id="summaryExtra">0 Ar</strong>
+                </div>
+
+                <div class="summary">
+                    <span>Fandaniana rehetra</span>
+                    <strong id="summaryTotal">0 Ar</strong>
+                </div>
+
+                <div class="summary">
+                    <span>Vola sisa</span>
+                    <strong id="summaryRemaining" class="green">0 Ar</strong>
+                </div>
+
+                <div id="alertBox"></div>
+
+            </section>
+
+
+            <!-- OLONA -->
+            <section class="card">
+
+                <h2>👨‍👩‍👧‍👦 Isan'ny olona</h2>
+                <p class="subtitle">
+                    Manampy amin'ny fanombanana ny filàna ara-pianakaviana izany.
+                </p>
+
+                <div class="people">
+                    <div class="people-number" id="peopleDisplay">1</div>
+                    <div>
+                        <strong>olona</strong>
+                        <div class="person-label">
+                            ao an-tokantrano
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary" style="margin-top:15px">
+                    <span>Vola isaky ny olona</span>
+                    <strong id="perPerson">0 Ar</strong>
+                </div>
+
+            </section>
+
+
+            <!-- EMAIL -->
+            <section class="card">
+
+                <h2>📧 Fampandrenesana amin'ny mailaka</h2>
+
+                <p class="subtitle">
+                    Afaka mandefa fampandrenesana rehefa mihoatra ny tetibola ny fandaniana.
+                </p>
+
+                <div class="field">
+                    <label>Adiresy mailaka</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="ohatra@email.com">
+                </div>
+
+                <div class="email-box">
+
+                    <strong>🔔 Fampandrenesana</strong>
+
+                    <p class="email-status" id="emailStatus">
+                        Tsy mbola voalamina ny fandefasana mailaka.
+                    </p>
+
+                    <div class="actions">
+                        <button onclick="testEmail()">
+                            📧 Andramo ny mailaka
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTROLES -->
+            <section class="card">
+
+                <h2>🛠️ Fitaovana</h2>
+
+                <div class="actions">
+
+                    <button onclick="calculate()">
+                        🔄 Havaozy ny kajy
+                    </button>
+
+                    <button class="secondary" onclick="saveData()">
+                        💾 Tehirizo ny angona
+                    </button>
+
+                    <button class="danger" onclick="resetData()">
+                        🗑️ Fafao daholo
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 — Mpandrindra Tetibola Fianakaviana
+</footer>
+
+
+<script>
+
+/* =====================================================
+   CONFIGURATION EMAILJS
+   =====================================================
+
+   Soloy amin'ny mombamomba anao ireto:
+
+   EMAILJS_PUBLIC_KEY
+   EMAILJS_SERVICE_ID
+   EMAILJS_TEMPLATE_ID
+
+   Ohatra:
+
+   const EMAILJS_PUBLIC_KEY = "xxxxxxxx";
+   const EMAILJS_SERVICE_ID = "service_xxxxx";
+   const EMAILJS_TEMPLATE_ID = "template_xxxxx";
+
+   ===================================================== */
+
+const EMAILJS_PUBLIC_KEY = "";
+const EMAILJS_SERVICE_ID = "";
+const EMAILJS_TEMPLATE_ID = "";
+
+let extras = [];
+
+
+/* =====================================================
+   FORMAT VOLA
+   ===================================================== */
+
+function money(value){
+
+    value = Number(value) || 0;
+
+    return value.toLocaleString("fr-FR") + " Ar";
+
+}
+
+
+/* =====================================================
+   GET VALUE
+   ===================================================== */
+
+function val(id){
+
+    return Number(document.getElementById(id).value) || 0;
+
+}
+
+
+/* =====================================================
+   CALCUL
+   ===================================================== */
+
+function calculate(){
+
+    const salary = val("salary");
+
+    const people = Math.max(1, val("people"));
+
+    const categories = {
+
+        housing: val("housing"),
+        food: val("food"),
+        transport: val("transport"),
+        bills: val("bills"),
+        health: val("health"),
+        education: val("education"),
+        saving: val("saving"),
+        investment: val("investment"),
+        other: val("other")
+
+    };
+
+
+    let planned = 0;
+
+    Object.values(categories).forEach(v => {
+
+        planned += v;
+
+    });
+
+
+    const extraTotal = extras.reduce(
+        (total,item) => total + Number(item.amount),
+        0
+    );
+
+
+    const total = planned + extraTotal;
+
+    const remaining = salary - total;
+
+
+    /* DASHBOARD */
+
+    document.getElementById("dashSalary").textContent = money(salary);
+
+    document.getElementById("dashPeople").textContent = people;
+
+    document.getElementById("dashExpenses").textContent = money(total);
+
+    document.getElementById("dashRemaining").textContent = money(remaining);
+
+
+    /* SUMMARY */
+
+    document.getElementById("summarySalary").textContent = money(salary);
+
+    document.getElementById("summaryBudget").textContent = money(planned);
+
+    document.getElementById("summaryExtra").textContent = money(extraTotal);
+
+    document.getElementById("summaryTotal").textContent = money(total);
+
+    document.getElementById("summaryRemaining").textContent =
+        money(remaining);
+
+
+    /* PERSONNE */
+
+    document.getElementById("peopleDisplay").textContent = people;
+
+    document.getElementById("perPerson").textContent =
+        money(salary / people);
+
+
+    /* PROGRESS */
+
+    updateProgress("housing", categories.housing, salary);
+
+    updateProgress("food", categories.food, salary);
+
+    updateProgress("transport", categories.transport, salary);
+
+    updateProgress("bills", categories.bills, salary);
+
+    updateProgress("health", categories.health, salary);
+
+    updateProgress("education", categories.education, salary);
+
+    updateProgress("saving", categories.saving, salary);
+
+    updateProgress("investment", categories.investment, salary);
+
+    updateProgress("other", categories.other, salary);
+
+
+    /* ALERT */
+
+    const alert = document.getElementById("alertBox");
+
+    if(salary <= 0){
+
+        alert.className = "alert warning";
+
+        alert.innerHTML =
+            "⚠️ Ampidiro aloha ny karama isam-bolana.";
+
+    }
+
+    else if(remaining < 0){
+
+        alert.className = "alert danger";
+
+        alert.innerHTML =
+            "🚨 <strong>Mihoatra ny karama ny fandaniana!</strong><br>" +
+            "Misy " + money(Math.abs(remaining)) +
+            " tsy ampy.";
+
+        sendBudgetAlert(
+            salary,
+            total,
+            remaining
+        );
+
+    }
+
+    else if(extraTotal > 0){
+
+        alert.className = "alert warning";
+
+        alert.innerHTML =
+            "⚠️ Misy fandaniana " +
+            money(extraTotal) +
+            " ivelan'ny tetibola voalahatra.";
+
+    }
+
+    else{
+
+        alert.className = "alert success";
+
+        alert.innerHTML =
+            "✅ Voafehy tsara ny tetibola. " +
+            "Mbola misy " +
+            money(remaining) +
+            " sisa.";
+
+    }
+
+}
+
+
+/* =====================================================
+   PROGRESS BAR
+   ===================================================== */
+
+function updateProgress(id,value,salary){
+
+    document.getElementById("v"+capitalize(id))
+        .textContent = money(value);
+
+    const bar =
+        document.getElementById("p"+capitalize(id));
+
+    if(salary <= 0){
+
+        bar.style.width = "0%";
+
+        return;
+
+    }
+
+    const percentage = (value / salary) * 100;
+
+    bar.style.width =
+        Math.min(percentage,100) + "%";
+
+    bar.classList.remove("warning","danger");
+
+    if(percentage >= 35){
+
+        bar.classList.add("danger");
+
+    }
+
+    else if(percentage >= 25){
+
+        bar.classList.add("warning");
+
+    }
+
+}
+
+
+function capitalize(text){
+
+    return text.charAt(0).toUpperCase() + text.slice(1);
+
+}
+
+
+/* =====================================================
+   FANDANIANA ivelan'ny tetibola
+   ===================================================== */
+
+function addExtra(){
+
+    const name =
+        document.getElementById("extraName").value.trim();
+
+    const amount =
+        Number(document.getElementById("extraAmount").value);
+
+
+    if(!name){
+
+        alert("Ampidiro ny anaran'ny fandaniana.");
+
+        return;
+
+    }
+
+    if(!amount || amount <= 0){
+
+        alert("Ampidiro ny vola marina.");
+
+        return;
+
+    }
+
+
+    extras.push({
+
+        name:name,
+
+        amount:amount
+
+    });
+
+
+    document.getElementById("extraName").value = "";
+
+    document.getElementById("extraAmount").value = "";
+
+
+    renderExtras();
+
+    calculate();
+
+}
+
+
+function renderExtras(){
+
+    const container =
+        document.getElementById("extraList");
+
+    container.innerHTML = "";
+
+
+    extras.forEach((item,index)=>{
+
+        const row =
+            document.createElement("div");
+
+        row.className = "custom-row";
+
+        row.innerHTML = `
+
+            <input
+                value="${escapeHTML(item.name)}"
+                readonly>
+
+            <input
+                value="${money(item.amount)}"
+                readonly>
+
+            <button
+                class="remove-btn"
+                onclick="removeExtra(${index})">
+                ×
+            </button>
+
+        `;
+
+        container.appendChild(row);
+
+    });
+
+}
+
+
+function removeExtra(index){
+
+    extras.splice(index,1);
+
+    renderExtras();
+
+    calculate();
+
+}
+
+
+/* =====================================================
+   SECURITY HTML
+   ===================================================== */
+
+function escapeHTML(text){
+
+    return text
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* =====================================================
+   LOCAL STORAGE
+   ===================================================== */
+
+function saveData(){
+
+    const data = {
+
+        salary:document.getElementById("salary").value,
+
+        people:document.getElementById("people").value,
+
+        month:document.getElementById("month").value,
+
+        housing:document.getElementById("housing").value,
+
+        food:document.getElementById("food").value,
+
+        transport:document.getElementById("transport").value,
+
+        bills:document.getElementById("bills").value,
+
+        health:document.getElementById("health").value,
+
+        education:document.getElementById("education").value,
+
+        saving:document.getElementById("saving").value,
+
+        investment:document.getElementById("investment").value,
+
+        other:document.getElementById("other").value,
+
+        email:document.getElementById("email").value,
+
+        extras:extras
+
+    };
+
+
+    localStorage.setItem(
+        "budgetFamilial",
+        JSON.stringify(data)
+    );
+
+
+    alert("✅ Voatahiry ao amin'ny navigateur ny tetibolanao.");
+
+}
+
+
+function loadData(){
+
+    const saved =
+        localStorage.getItem("budgetFamilial");
+
+
+    if(!saved){
+
+        calculate();
+
+        return;
+
+    }
+
+
+    const data =
+        JSON.parse(saved);
+
+
+    Object.keys(data).forEach(key=>{
+
+        const element =
+            document.getElementById(key);
+
+        if(element){
+
+            element.value = data[key];
+
+        }
+
+    });
+
+
+    extras = data.extras || [];
+
+    renderExtras();
+
+    calculate();
+
+}
+
+
+function resetData(){
+
+    if(!confirm(
+        "Tena tianao hofafana daholo ve ny angona?"
+    )){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem("budgetFamilial");
+
+    extras = [];
+
+    document.querySelectorAll("input")
+        .forEach(input=>{
+
+            if(input.type !== "email"){
+
+                input.value = "";
+
+            }
+
+        });
+
+
+    document.getElementById("people").value = 1;
+
+    renderExtras();
+
+    calculate();
+
+}
+
+
+/* =====================================================
+   EMAILJS
+   ===================================================== */
+
+if(
+    EMAILJS_PUBLIC_KEY &&
+    typeof emailjs !== "undefined"
+){
+
+    emailjs.init({
+
+        publicKey:EMAILJS_PUBLIC_KEY
+
+    });
+
+}
+
+
+/* =====================================================
+   TEST EMAIL
+   ===================================================== */
+
+function testEmail(){
+
+    const email =
+        document.getElementById("email").value.trim();
+
+
+    if(!email){
+
+        alert("Ampidiro aloha ny adiresy mailaka.");
+
+        return;
+
+    }
+
+
+    if(
+        !EMAILJS_PUBLIC_KEY ||
+        !EMAILJS_SERVICE_ID ||
+        !EMAILJS_TEMPLATE_ID
+    ){
+
+        document.getElementById("emailStatus").textContent =
+            "⚠️ Mila ampidirina aloha ao amin'ny code ny EmailJS Public Key, Service ID ary Template ID.";
+
+        return;
+
+    }
+
+
+    const params = {
+
+        to_email:email,
+
+        message:
+            "Fitsapana ny rafitra fampandrenesana tetibola.",
+
+        subject:
+            "Fitsapana — Tetibolan'ny fianakaviana"
+
+    };
+
+
+    emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        params
+    )
+    .then(()=>{
+
+        document.getElementById("emailStatus").textContent =
+            "✅ Nalefa soa aman-tsara ny mailaka fitsapana.";
+
+    })
+    .catch(error=>{
+
+        console.error(error);
+
+        document.getElementById("emailStatus").textContent =
+            "❌ Tsy nety ny fandefasana mailaka.";
+
+    });
+
+}
+
+
+/* =====================================================
+   EMAIL ALERT
+   ===================================================== */
+
+let lastAlertTime = 0;
+
+
+function sendBudgetAlert(
+    salary,
+    total,
+    remaining
+){
+
+    const email =
+        document.getElementById("email").value.trim();
+
+
+    if(!email){
+
+        return;
+
+    }
+
+
+    if(
+        !EMAILJS_PUBLIC_KEY ||
+        !EMAILJS_SERVICE_ID ||
+        !EMAILJS_TEMPLATE_ID
+    ){
+
+        return;
+
+    }
+
+
+    /*
+       Aza mandefa mailaka imbetsaka isaky ny
+       miova input. Miandry 10 minitra.
+    */
+
+    const now = Date.now();
+
+    if(now - lastAlertTime < 600000){
+
+        return;
+
+    }
+
+
+    lastAlertTime = now;
+
+
+    const params = {
+
+        to_email:email,
+
+        subject:
+            "⚠️ Fampandrenesana tetibola",
+
+        salary:
+            money(salary),
+
+        total_expenses:
+            money(total),
+
+        remaining:
+            money(remaining),
+
+        message:
+            "Mihoatra ny vola miditra ny fandanian'ny fianakaviana."
+
+    };
+
+
+    emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        params
+    )
+    .then(()=>{
+
+        document.getElementById("emailStatus").textContent =
+            "📧 Nalefa ny fampandrenesana satria nihoatra ny tetibola.";
+
+    })
+    .catch(error=>{
+
+        console.error(error);
+
+        document.getElementById("emailStatus").textContent =
+            "⚠️ Tsy voaray ny mailaka fampandrenesana.";
+
+    });
+
+}
+
+
+/* =====================================================
+   AUTO CALCUL
+   ===================================================== */
+
+document.querySelectorAll("input,select")
+.forEach(element=>{
+
+    element.addEventListener(
+        "input",
+        calculate
+    );
+
+    element.addEventListener(
+        "change",
+        calculate
+    );
+
+});
+
+
+/* =====================================================
+   START
+   ===================================================== */
+
+window.addEventListener(
+    "load",
+    loadData
+);
+
+</script>
+
+</body>
+</html>
